@@ -85,8 +85,14 @@ pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-> **Note:** `torch` and `torch-geometric` are pinned to CPU-only versions (`torch==2.0.1`).  
-> For GPU support, replace the torch line in `requirements.txt` with the appropriate CUDA wheel from [pytorch.org](https://pytorch.org/get-started/locally/).
+The PyG extension packages (`torch-cluster`, `torch-scatter`, `torch-sparse`) must be installed from the PyG wheel index matching your torch version and platform:
+
+```bash
+pip install torch-geometric torch-cluster torch-scatter torch-sparse \
+    -f https://data.pyg.org/whl/torch-2.0.1+cpu.html
+```
+
+> **GPU support:** replace `+cpu` with `+cu118` (or your CUDA version) in the URL above, and install the matching torch wheel from [pytorch.org](https://pytorch.org/get-started/locally/) first.
 
 ---
 
