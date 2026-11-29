@@ -1,0 +1,85 @@
+{
+  "raw_audit": {
+    "raw_nodes_rows": 156422,
+    "raw_unique_spotify_ids": 156320,
+    "raw_edges_rows": 300386,
+    "columns_nodes": [
+      "spotify_id",
+      "name",
+      "followers",
+      "popularity",
+      "genres",
+      "chart_hits"
+    ],
+    "columns_edges": [
+      "id_0",
+      "id_1"
+    ],
+    "null_counts_nodes": {
+      "spotify_id": 0,
+      "name": 4,
+      "followers": 4,
+      "popularity": 0,
+      "genres": 0,
+      "chart_hits": 136781
+    }
+  },
+  "graph_topology_lcc": {
+    "total_connected_components": 4338,
+    "lcc_nodes": 148380,
+    "lcc_node_coverage_pct": 94.92,
+    "lcc_undirected_edge_entries": 593526,
+    "degree_min": 1,
+    "degree_median": 1.0,
+    "degree_mean": 4.0,
+    "degree_max": 1781
+  },
+  "genre_label_audit": {
+    "top_15_raw_genre_tags": {
+      "pop": 527,
+      "electro house": 511,
+      "dance pop": 500,
+      "edm": 451,
+      "rap": 446,
+      "german hip hop": 428,
+      "uk pop": 399,
+      "pop rap": 395,
+      "hip hop": 380,
+      "pop dance": 378,
+      "french hip hop": 376,
+      "pop edm": 367,
+      "tropical house": 354,
+      "filmi": 350,
+      "funk carioca": 348
+    },
+    "labeled_nodes_count": 46732,
+    "unlabeled_context_nodes_count": 101648,
+    "macro_class_distribution": {
+      "pop": 18192,
+      "hip_hop": 11870,
+      "rock": 2269,
+      "electronic": 6030,
+      "latin": 2949,
+      "rnb_soul": 1137,
+      "country_folk": 840,
+      "classical_jazz": 2171,
+      "world_regional": 1274
+    },
+    "edge_homophily_labeled_subgraph": 0.5955,
+    "node_homophily_labeled_subgraph": 0.1695
+  },
+  "features_and_splits": {
+    "feature_names": [
+      "log1p_followers",
+      "popularity",
+      "chart_count",
+      "has_chart",
+      "log1p_degree"
+    ],
+    "feature_dim": 5,
+    "split_seed": 42,
+    "train_nodes": 28037,
+    "val_nodes": 9343,
+    "test_nodes": 9352
+  }
+}
