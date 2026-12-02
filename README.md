@@ -4,6 +4,20 @@ Predict the **macro-genre** of an artist from the Spotify artist **collaboration
 
 **Best model:** an ensemble of a **GAT** (on attributes + topology + node2vec) and **label propagation**, with **0.591 test macro-F1** (0.656 accuracy) on 9 genres.
 
+![Demo: a new artist with Drake and Drakeo the Ruler as collaborators is predicted Hip-hop with 76% confidence](docs/images/demo.png)
+
+*The demo app: describe a new artist by its collaborators and attributes, and the best model predicts its genre.*
+
+## How to read this project
+
+The work is in three notebooks in `src/notebooks/`, meant to be read in order. They are **committed with their outputs** (tables, plots and written interpretations), so they can be read directly on GitHub without running anything.
+
+| Notebook | Content |
+|---|---|
+| `1_Data_Labels_Features.ipynb` | cleaning, largest connected component, genre labels, homophily, graph visualisations, node attributes, train / validation / test split |
+| `2_Methods_A_B_C.ipynb` | baseline, Part A (feature-based), Part B (shallow), Part C (GNNs) |
+| `3_Hybrids_Comparison_Best_Model.ipynb` | Part D (hybrids), final comparison of all methods, per-genre analysis, saving the best model |
+
 ---
 
 ## Data
@@ -21,7 +35,7 @@ Predict the **macro-genre** of an artist from the Spotify artist **collaboration
 - The graph is strongly **homophilous**: 63% of collaborations join two artists of the same genre (3.7× chance).
 - Split: stratified 60 / 20 / 20 of the labelled artists, the same for every method. Main metric: **macro-F1** (imbalanced classes).
 
-## Approaches tested
+## Approaches and results
 
 | Family | Methods | Best test macro-F1 |
 |---|---|---|
@@ -31,7 +45,7 @@ Predict the **macro-genre** of an artist from the Spotify artist **collaboration
 | **C.** GNN | GCN, GraphSAGE, GAT (with an MLP control that ignores the graph) | 0.518 |
 | **D.** Hybrid | D1: GNN on [attributes ‖ node2vec]; D2: GNN + Correct & Smooth; D3: ensemble GNN + label propagation | **0.591** |
 
-Key findings:
+All scores are in `results/results.csv`. Key findings:
 - Metadata alone is weak (~0.21); the graph carries most of the signal. With the same input, message passing lifts the MLP from 0.289 to 0.518 (GAT).
 - Label propagation reaches 0.547 with no features at all, thanks to homophily.
 - Genres that mostly collaborate outside their own scene (rnb_soul, rock, country_folk) stay the hardest for every method.
@@ -45,7 +59,47 @@ Key findings:
 
 Saved in `results/best_model/`: `gnn_weights.pt`, `config.json`, `scaler.npz`, `test_predictions.npy`.
 
+## Limitations
+
+- **Labels:** only 30% of artists can be labelled, and the keyword mapping from Spotify tags to macro-genres is approximate (6,424 tagged artists match no rule; ties are broken by rule order).
+- **Class imbalance:** small, low-homophily genres (rnb_soul, country_folk) stay hard even with class-weighted losses.
+- **Limited tuning:** GNN hyper-parameters (hidden size, dropout, weight decay) are standard values; betweenness is approximated with 300 sampled sources.
+- **Evaluation:** a single train / validation / test split of a single dataset.
+
 ---
+
+## Installation
+
+```bash
+git clone https://github.com/khalilzaghla/spotify.git
+cd spotify
+python -m venv venv
+# Windows: .\venv\Scripts\Activate.ps1   |   macOS / Linux: source venv/bin/activate
+pip install --upgrade pip
+pip install -r requirements.txt -f https://data.pyg.org/whl/torch-2.4.0+cpu.html
+```
+
+Tested with **Python 3.12** (works with 3.10–3.12). The PyG extensions (`torch-cluster`, `torch-scatter`, `torch-sparse`) come from the PyG wheel index given with `-f`; for a GPU, install the matching torch from [pytorch.org](https://pytorch.org/get-started/locally/) and replace `+cpu` with your CUDA version (e.g. `+cu121`).
+
+## Running the notebooks
+
+Run the notebooks in `src/notebooks/` **in order**; each one reads what the previous one saved in `results/`:
+
+1. `1_Data_Labels_Features.ipynb` (a few minutes)
+2. `2_Methods_A_B_C.ipynb` (~1 h on CPU)
+3. `3_Hybrids_Comparison_Best_Model.ipynb` (~1 h on CPU)
+
+Paths are set at the top of each notebook (`DATA_DIR = "../../data/raw"`, `RESULTS_DIR = "../../results"`). In notebooks 2 and 3, set `QUICK_TEST = True` for a fast check that everything runs.
+
+## Running the demo
+
+A small Streamlit app uses the saved best model to predict the genre of a **new artist** from its attributes and the existing artists it collaborated with, and to explore the predictions for any artist of the graph.
+
+```bash
+streamlit run src/app/app.py
+```
+
+It needs the intermediate files written by notebooks 1 and 2 in `results/` (features, node2vec embedding), so run the notebooks first. The first page load takes about 30 seconds.
 
 ## Project structure
 
@@ -71,41 +125,3 @@ spotify/
 │                             # not needed to reproduce the results (see its README)
 └── requirements.txt
 ```
-
-## Installation
-
-```bash
-git clone https://github.com/khalilzaghla/spotify.git
-cd spotify
-python -m venv venv
-# Windows: .\venv\Scripts\Activate.ps1   |   macOS / Linux: source venv/bin/activate
-pip install --upgrade pip
-pip install -r requirements.txt -f https://data.pyg.org/whl/torch-2.0.1+cpu.html
-```
-
-The PyG extensions (`torch-cluster`, `torch-scatter`, `torch-sparse`) come from the PyG wheel index; use the URL matching your torch version (replace `+cpu` with e.g. `+cu118` for GPU). The pinned versions need **Python ≤ 3.11**.
-
-## Usage
-
-Run the notebooks in `src/notebooks/` **in order**; each one reads what the previous one saved in `results/`:
-
-1. `1_Data_Labels_Features.ipynb` (a few minutes)
-2. `2_Methods_A_B_C.ipynb` (~1 h on CPU)
-3. `3_Hybrids_Comparison_Best_Model.ipynb` (~1 h on CPU)
-
-Paths are set at the top of each notebook (`DATA_DIR = "../../data/raw"`, `RESULTS_DIR = "../../results"`). In notebooks 2 and 3, set `QUICK_TEST = True` for a fast check that everything runs.
-
-## Demo
-
-A small Streamlit app uses the saved best model to predict the genre of a **new artist** from its attributes and the existing artists it collaborated with, and to explore the predictions for any artist of the graph.
-
-```bash
-pip install streamlit==1.68.0 pyarrow==19.0.1
-streamlit run src/app/app.py
-```
-
-It needs the intermediate files written by notebooks 1 and 2 in `results/` (features, node2vec embedding), so run the notebooks first. The first page load takes about 30 seconds.
-
-Describe a new artist by picking the existing artists it collaborated with and filling in its attributes; the predicted genre appears on the right.
-
-![Demo: a new artist with Drake and Drakeo the Ruler as collaborators is predicted Hip-hop with 76% confidence](docs/images/demo.png)
