@@ -350,8 +350,8 @@ def create_stratified_splits(y: torch.Tensor, train_ratio=0.6, val_ratio=0.2, se
 
 def explore_and_build(
     raw_dir: str = "data/raw",
-    processed_dir: str = "data/processed",
-    audit_path: str = "results/dataset_audits/01_spotify_genre_exploration.json",
+    processed_dir: str = "early_experiments/processed",
+    audit_path: str = "early_experiments/results/dataset_audits/01_spotify_genre_exploration.json",
     split_seed: int = 42,
 ):
     nodes_path = Path(raw_dir) / "nodes.csv"
