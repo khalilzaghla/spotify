@@ -1,28 +1,34 @@
+# Tested with Python 3.12 (works with Python 3.10–3.12).
+# Install with the PyG wheel index for the extensions:
+#   pip install -r requirements.txt -f https://data.pyg.org/whl/torch-2.4.0+cpu.html
+# For GPU (e.g. CUDA 12.1), install the matching torch from pytorch.org and replace +cpu with +cu121.
+
 # Core Data Science & ML
-numpy==1.24.3
-pandas==2.0.3
-scipy==1.11.2
-scikit-learn==1.3.0
+numpy==1.26.4
+pandas==2.2.3
+scipy==1.13.1
+scikit-learn==1.5.2
 networkx==3.4.2
+gensim==4.3.3          # Word2Vec for node2vec (notebook 2)
+matplotlib==3.9.2      # plots (notebooks 1-3)
 
 # PyTorch
-torch==2.0.1
+torch==2.4.1
 
-# PyTorch Geometric + extensions
-# Install all four from the PyG wheel index for your torch+platform:
-#   pip install torch-geometric torch-cluster torch-scatter torch-sparse \
-#       -f https://data.pyg.org/whl/torch-2.0.1+cpu.html
-#
-# For GPU (e.g. CUDA 11.8), replace +cpu with +cu118 in the URL above.
-torch-geometric==2.3.1
+# PyTorch Geometric + extensions (wheels from the PyG index above)
+torch-geometric==2.6.1
 torch-cluster==1.6.3
 torch-scatter==2.1.2
 torch-sparse==0.6.18
 
 # Jupyter & Notebooks
-jupyter==1.0.0
-notebook==7.0.4
-ipykernel==6.25.2
+jupyter==1.1.1
+notebook==7.2.2
+ipykernel==6.29.5
 
 # Utilities
-python-dotenv==1.0.0
+python-dotenv==1.0.1
+
+# Demo app (src/app/app.py); pyarrow pinned because pyarrow >= 20 needs NumPy 2
+streamlit==1.68.0
+pyarrow==19.0.1
