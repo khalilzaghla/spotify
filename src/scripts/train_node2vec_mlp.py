@@ -41,7 +41,7 @@ def evaluate(logits: torch.Tensor, y: torch.Tensor, mask: torch.Tensor, num_clas
 
 def get_or_train_node2vec(edge_index: torch.Tensor, num_nodes: int, seed: int, device: torch.device) -> torch.Tensor:
     """Trains or loads cached unsupervised Node2Vec embeddings Z [N, 64] on edge_index only."""
-    cache_path = Path(f"processed/node2vec/spotify_n2v_d64_seed{seed}.pt")
+    cache_path = Path(f"data/processed/node2vec/spotify_n2v_d64_seed{seed}.pt")
     if cache_path.exists():
         return torch.load(cache_path, map_location="cpu", weights_only=True)
 
@@ -137,8 +137,8 @@ def train_classifier_seed(x: torch.Tensor, y: torch.Tensor, tr_mask, va_mask, te
 
 def main():
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    data = torch.load("processed/spotify_genre_lcc.pt", weights_only=False)
-    x_enriched = torch.load("processed/spotify_x_enriched.pt", weights_only=True)
+    data = torch.load("data/processed/spotify_genre_lcc.pt", weights_only=False)
+    x_enriched = torch.load("data/processed/spotify_x_enriched.pt", weights_only=True)
     num_classes = int(data.y.max().item()) + 1
     seeds = [42, 123, 456, 789, 1024]
 
@@ -163,8 +163,8 @@ def main():
             k: {"mean": round(float(np.mean([r[k] for r in runs])), 4), "std": round(float(np.std([r[k] for r in runs])), 4)}
             for k in runs[0]
         }
-        Path("experiments/results").mkdir(parents=True, exist_ok=True)
-        with open(f"experiments/results/{variant_name}.json", "w") as f:
+        Path("results/experiments").mkdir(parents=True, exist_ok=True)
+        with open(f"results/experiments/{variant_name}.json", "w") as f:
             json.dump({"variant": variant_name, "per_seed": runs, "summary": summary}, f, indent=2)
 
         print(f"\n=== {variant_name} (Mean ± SD) ===")

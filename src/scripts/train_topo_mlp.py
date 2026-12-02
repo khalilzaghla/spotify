@@ -110,12 +110,12 @@ def train_single_seed(x: torch.Tensor, y: torch.Tensor, tr_mask, va_mask, te_mas
 
 def main():
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    data = torch.load("processed/spotify_genre_lcc.pt", weights_only=False)
+    data = torch.load("data/processed/spotify_genre_lcc.pt", weights_only=False)
     num_classes = int(data.y.max().item()) + 1
     seeds = [42, 123, 456, 789, 1024]
 
     # Cache enriched features so NetworkX only runs once
-    cache_file = Path("processed/spotify_x_enriched.pt")
+    cache_file = Path("data/processed/spotify_x_enriched.pt")
     if cache_file.exists():
         x_enriched = torch.load(cache_file, weights_only=True)
     else:
@@ -137,8 +137,8 @@ def main():
             k: {"mean": round(float(np.mean([r[k] for r in runs])), 4), "std": round(float(np.std([r[k] for r in runs])), 4)}
             for k in runs[0]
         }
-        Path("experiments/results").mkdir(parents=True, exist_ok=True)
-        with open(f"experiments/results/{variant_name}.json", "w") as f:
+        Path("results/experiments").mkdir(parents=True, exist_ok=True)
+        with open(f"results/experiments/{variant_name}.json", "w") as f:
             json.dump({"variant": variant_name, "per_seed": runs, "summary": summary}, f, indent=2)
 
         print(f"\n=== {variant_name} (Mean ± SD) ===")
