@@ -1,0 +1,40 @@
+# Theme of the demo app (src/app/app.py). Adapted from Streamlit's shadcn-dual template,
+# with a Spotify-like green accent (dark enough for white button text).
+
+[theme]
+showWidgetBorder = true
+baseRadius = "8px"
+buttonRadius = "8px"
+font = "'Inter':https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+baseFontSize = 15
+headingFontSizes = ["32px", "26px", "20px", "18px", "16px", "14px"]
+headingFontWeights = [700, 600, 600, 600, 600, 600]
+metricValueFontSize = "2rem"
+metricValueFontWeight = 600
+
+[theme.light]
+primaryColor = "#15803D"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F6F7F6"
+textColor = "#0A0A0A"
+linkColor = "#15803D"
+borderColor = "#E4E4E7"
+grayColor = "#71717A"
+greenColor = "#16A34A"
+redColor = "#DC2626"
+dataframeBorderColor = "#E4E4E7"
+dataframeHeaderBackgroundColor = "#F6F7F6"
+
+[theme.dark]
+primaryColor = "#15803D"
+backgroundColor = "#0B0F0C"
+secondaryBackgroundColor = "#161B17"
+textColor = "#FAFAFA"
+linkColor = "#4ADE80"
+borderColor = "#27302A"
+grayColor = "#A1A1AA"
+greenColor = "#4ADE80"
+redColor = "#F87171"
+dataframeBorderColor = "#27302A"
+dataframeHeaderBackgroundColor = "#161B17"
+dataframeHeaderTextColor = "#FAFAFA"

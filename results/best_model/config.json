@@ -1,0 +1,29 @@
+{
+ "name": "D3 | Ensemble GAT + label propagation",
+ "gnn": "GAT",
+ "in_dim": 173,
+ "hidden": 64,
+ "seed": 2,
+ "feature_blocks": "attributes + topology + node2vec",
+ "best_epoch": 376,
+ "correct_and_smooth": null,
+ "ensemble_with_label_propagation": {
+  "gnn_weight": 0.7000000000000001
+ },
+ "val_macroF1": 0.5846004396490087,
+ "test_macroF1": 0.5914067557306315,
+ "classes": [
+  "classical_jazz",
+  "latin",
+  "hip_hop",
+  "world_regional",
+  "rnb_soul",
+  "country_folk",
+  "rock",
+  "electronic",
+  "pop"
+ ],
+ "lr": 0.02,
+ "epochs": 600,
+ "created": "2026-12-02 01:51"
+}
